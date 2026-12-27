@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PitchUp – Student Sports Board</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            screens: {
+              nav: '900px',
+            },
+            colors: {
+              surface: '#f1f2ed',
+              'surface-dim': '#d9dad6',
+              'surface-bright': '#f9faf5',
+              'surface-container-lowest': '#ffffff',
+              'surface-container-low': '#f3f4ef',
+              'surface-container': '#edeee9',
+              'surface-container-high': '#e3e7e0',
+              'surface-container-highest': '#e2e3de',
+              'surface-variant': '#e2e3de',
+              'surface-tint': '#3e6187',
+              'on-surface': '#1a1c19',
+              'on-surface-variant': '#43474e',
+              'inverse-surface': '#2e312e',
+              'inverse-on-surface': '#f0f1ec',
+              outline: '#73777f',
+              'outline-variant': '#d6dbd3',
+              primary: '#123a5e',
+              'on-primary': '#ffffff',
+              'primary-container': '#002441',
+              'on-primary-container': '#82a4ce',
+              'primary-fixed': '#d1e4ff',
+              'primary-fixed-dim': '#a7c9f5',
+              'on-primary-fixed': '#001d36',
+              'on-primary-fixed-variant': '#24496e',
+              'inverse-primary': '#a7c9f5',
+              secondary: '#5b605a',
+              'on-secondary': '#ffffff',
+              'secondary-container': '#dde1da',
+              'on-secondary-container': '#5f645e',
+              tertiary: '#c4552f',
+              'on-tertiary': '#ffffff',
+              'tertiary-container': '#e4f13c',
+              'on-tertiary-container': '#123a5e',
+              // Bright azure for the small indicator glyphs (skill bars, spot dots).
+              // The navy primary is too dark to read at 6px and turns to mud under a
+              // dark-mode browser filter.
+              'indicator': '#1f7ae0',
+              accent: '#e4f13c',
+              'on-accent': '#123a5e',
+              error: '#ba1a1a',
+              'on-error': '#ffffff',
+              'error-container': '#ffdad6',
+              'on-error-container': '#93000a',
+              background: '#f1f2ed',
+              'on-background': '#1a1c19',
+            },
+            borderRadius: {
+              DEFAULT: '0.5rem',
+              sm: '0.25rem',
+              lg: '0.75rem',
+              xl: '1rem',
+              full: '9999px',
+            },
+            spacing: {
+              base: '8px',
+              gutter: '16px',
+              'stack-sm': '4px',
+              'stack-md': '12px',
+              'stack-lg': '24px',
+              'stack-xl': '40px',
+              'margin-mobile': '16px',
+              'margin-desktop': '32px',
+              'container-max': '1200px',
+            },
+            fontFamily: {
+              'headline-xl': ['Archivo Narrow'],
+              'headline-lg': ['Archivo Narrow'],
+              'headline-lg-mobile': ['Archivo Narrow'],
+              'headline-md': ['Archivo Narrow'],
+              'headline-sm': ['Archivo Narrow'],
+              'body-lg': ['Hanken Grotesk'],
+              'body-md': ['Hanken Grotesk'],
+              'body-sm': ['Hanken Grotesk'],
+              'label-md': ['Hanken Grotesk'],
+              'label-sm': ['Hanken Grotesk'],
+              'data-md': ['JetBrains Mono'],
+              'data-sm': ['JetBrains Mono'],
+            },
+            fontSize: {
+              'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+              'label-md': ['14px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '600' }],
+              'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+              'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+              'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+              'headline-sm': ['18px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '800' }],
+              'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '800' }],
+              'headline-lg-mobile': ['24px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '800' }],
+              'headline-lg': ['32px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+              'headline-xl': ['48px', { lineHeight: '48px', letterSpacing: '-0.04em', fontWeight: '800' }],
+              'display': ['clamp(3rem, 9vw, 7rem)', { lineHeight: '0.88', letterSpacing: '-0.045em', fontWeight: '800' }],
+              'data-sm': ['12px', { lineHeight: '12px', fontWeight: '500' }],
+              'data-md': ['16px', { lineHeight: '16px', letterSpacing: '-0.02em', fontWeight: '500' }],
+              'data-lg': ['32px', { lineHeight: '32px', letterSpacing: '-0.03em', fontWeight: '600' }],
+            },
+            boxShadow: {
+              court: '4px 4px 0 0 #123a5e',
+              'court-lg': '8px 8px 0 0 #123a5e',
+              'court-accent': '4px 4px 0 0 #e4f13c',
+              'court-clay': '4px 4px 0 0 #c4552f',
+            },
+            keyframes: {
+              'fade-up': {
+                '0%': { opacity: '0', transform: 'translateY(16px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'fade-in': {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              'slide-in-left': {
+                '0%': { opacity: '0', transform: 'translateX(-24px)' },
+                '100%': { opacity: '1', transform: 'translateX(0)' },
+              },
+              'pop-in': {
+                '0%': { opacity: '0', transform: 'scale(0.94)' },
+                '60%': { transform: 'scale(1.015)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              'draw-line': {
+                '0%': { transform: 'scaleX(0)' },
+                '100%': { transform: 'scaleX(1)' },
+              },
+              'dot-fill': {
+                '0%': { transform: 'scale(0)' },
+                '70%': { transform: 'scale(1.25)' },
+                '100%': { transform: 'scale(1)' },
+              },
+              'ken-burns': {
+                '0%': { transform: 'scale(1) translate3d(0, 0, 0)' },
+                '100%': { transform: 'scale(1.08) translate3d(0, -1.5%, 0)' },
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '-500px 0' },
+                '100%': { backgroundPosition: '500px 0' },
+              },
+              'pulse-ring': {
+                '0%': { boxShadow: '0 0 0 0 rgba(228, 241, 60, 0.7)' },
+                '70%': { boxShadow: '0 0 0 8px rgba(228, 241, 60, 0)' },
+                '100%': { boxShadow: '0 0 0 0 rgba(228, 241, 60, 0)' },
+              },
+            },
+            animation: {
+              'fade-up': 'fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both',
+              'fade-in': 'fade-in 0.5s ease-out both',
+              'slide-in-left': 'slide-in-left 0.5s cubic-bezier(0.22, 1, 0.36, 1) both',
+              'pop-in': 'pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both',
+              'draw-line': 'draw-line 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
+              'dot-fill': 'dot-fill 0.32s cubic-bezier(0.22, 1, 0.36, 1) both',
+              'ken-burns': 'ken-burns 18s ease-out alternate infinite',
+              shimmer: 'shimmer 1.4s linear infinite',
+              'pulse-ring': 'pulse-ring 2s ease-out infinite',
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      .primary-btn:focus,
+      .primary-btn:focus-visible,
+      a.bg-primary:focus,
+      a.bg-primary:focus-visible,
+      button.bg-primary:focus,
+      button.bg-primary:focus-visible {
+        outline: 3px solid #ffffff !important;
+        outline-offset: 0 !important;
+        box-shadow: inset 0 0 0 2px #ffffff, 0 0 0 3px #ffffff !important;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

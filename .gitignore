@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+**/.DS_Store
+
+# Runtime logs (written by winston)
+backend/logs/
+# User-uploaded images
+backend/uploads/
+
+# IDE / editor settings
+.idea/
+.vscode/
